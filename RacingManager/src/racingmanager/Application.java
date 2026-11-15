@@ -11,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
  * информации об их командах и набранных очках.
  *
  * @author Бутаков Святослав 5316
- * @version 4.0 (Сохранение и загрузка данных из файла)
+ * @version 6.0 (Обработка XML-документов)
  */
 public class Application {
 

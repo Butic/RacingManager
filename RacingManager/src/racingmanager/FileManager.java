@@ -1,24 +1,60 @@
 package racingmanager;
 
 import java.awt.FileDialog;
-import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.FileNotFoundException;
+import java.nio.charset.StandardCharsets;
 
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 
 /**
- * Класс для сохранения и загрузки данных приложения из файлов.
+ * Класс для сохранения и загрузки данных приложения из XML-файлов.
  */
 public class FileManager {
+
+    /**
+     * Читает XML-файл и строит его DOM-представление в памяти.
+     *
+     * @param fileName путь к XML-файлу
+     * @return документ с деревом XML-элементов
+     * @throws ParserConfigurationException если не удалось настроить парсер
+     * @throws SAXException если XML имеет неверный синтаксис
+     * @throws IOException если не удалось прочитать файл
+     */
+    private Document readXml(String fileName)
+            throws ParserConfigurationException, SAXException, IOException {
+        // Фабрика создает парсер с нужными настройками.
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+
+        // Парсер читает файл и строит дерево документа.
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        Document document = builder.parse(new File(fileName));
+
+        // Объединяем соседние текстовые узлы и удаляем пустые текстовые узлы.
+        document.getDocumentElement().normalize();
+        return document;
+    }
 	
 	 /**
-     * Сохраняет данные таблицы гонщиков в CSV-файл.
+     * Сохраняет данные таблицы гонщиков в XML-файл в кодировке UTF-8.
      *
      * @param parent главное окно приложения
      * @param model модель таблицы гонщиков
@@ -33,7 +69,7 @@ public class FileManager {
         );
 
         // Предлагаем имя файла по умолчанию.
-        saveDialog.setFile("racers.csv");
+        saveDialog.setFile("racers.xml");
 
         // Показываем окно выбора файла.
         saveDialog.setVisible(true);
@@ -49,11 +85,12 @@ public class FileManager {
 
         try {
 
-            // Создаем буферизованный поток записи в файл.
-            BufferedWriter writer =
-                new BufferedWriter(
-                    new FileWriter(fileName)
-                );
+            // Создаем пустой DOM-документ и его корневой элемент.
+            DocumentBuilder builder =
+                DocumentBuilderFactory.newInstance().newDocumentBuilder();
+            Document document = builder.newDocument();
+            Element root = document.createElement("racers");
+            document.appendChild(root);
 
             // Проходим по всем строкам таблицы.
             for (int i = 0; i < model.getRowCount(); i++) {
@@ -67,22 +104,46 @@ public class FileManager {
                 String points =
                     model.getValueAt(i, 2).toString();
 
-                // Записываем одну строку CSV.
-                writer.write(
-                    racer + ";" + team + ";" + points
-                );
-
-                // Переходим на следующую строку файла.
-                writer.newLine();
+                // Создаем элемент гонщика и записываем значения в атрибуты.
+                Element racerElement = document.createElement("racer");
+                racerElement.setAttribute("name", racer);
+                racerElement.setAttribute("team", team);
+                racerElement.setAttribute("points", points);
+                root.appendChild(racerElement);
             }
 
-            // Закрываем поток после завершения записи.
-            writer.close();
+            // Создаем преобразователь DOM-дерева в текст XML.
+            Transformer transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+
+            // Записываем документ.
+            try (FileWriter writer = new FileWriter(fileName, StandardCharsets.UTF_8)) {
+                transformer.transform(new DOMSource(document), new StreamResult(writer));
+            }
 
             JOptionPane.showMessageDialog(
                 parent,
-                "Данные успешно сохранены"
+                "Данные успешно сохранены в XML"
             );
+
+        } catch (ParserConfigurationException ex) {
+
+            JOptionPane.showMessageDialog(
+                parent,
+                "Не удалось создать XML-документ"
+            );
+
+            ex.printStackTrace();
+
+        } catch (TransformerException ex) {
+
+            JOptionPane.showMessageDialog(
+                parent,
+                "Ошибка преобразования XML: " + ex.getMessage()
+            );
+
+            ex.printStackTrace();
 
         } catch (IOException ex) {
 
@@ -96,7 +157,9 @@ public class FileManager {
     }
     
     /**
-     * Загружает данные гонщиков из CSV-файла в таблицу.
+     * Загружает данные гонщиков из XML-файла в таблицу.
+     * При ошибке чтения или отсутствии обязательных атрибутов
+     * сохраняет прежние данные таблицы.
      *
      * @param parent главное окно приложения
      * @param model модель таблицы гонщиков
@@ -110,8 +173,8 @@ public class FileManager {
             FileDialog.LOAD
         );
 
-        // Показываем только CSV-файлы.
-        loadDialog.setFile("*.csv");
+        // Задаем шаблон имени XML-файла.
+        loadDialog.setFile("*.xml");
 
         // Показываем окно выбора файла.
         loadDialog.setVisible(true);
@@ -127,48 +190,60 @@ public class FileManager {
 
         try {
 
-            // Создаем поток чтения из файла.
-            BufferedReader reader =
-                new BufferedReader(
-                    new FileReader(fileName)
-                );
-
-            // Удаляем старые данные из таблицы.
-            while (model.getRowCount() > 0) {
-                model.removeRow(0);
+            // Читаем XML и получаем корневой элемент документа.
+            Document document = readXml(fileName);
+            Element root = document.getDocumentElement();
+            if (!"racers".equals(root.getTagName())) {
+                throw new SAXException("Ожидается корневой элемент <racers>");
             }
 
-            String line;
-
-            // Читаем файл построчно до его окончания.
-            while ((line = reader.readLine()) != null) {
-
-                // Разделяем строку CSV по символу ";".
-                String[] data = line.split(";");
-
-                // Проверяем, что в строке находятся три значения.
-                if (data.length == 3) {
-
-                    String racer = data[0];
-                    String team = data[1];
-                    String points = data[2];
-
-                    // Добавляем считанную строку в таблицу.
-                    model.addRow(new Object[] {
-                        racer,
-                        team,
-                        points
-                    });
+            // Находим элементы racer и подготавливаем строки таблицы.
+            NodeList racers = root.getElementsByTagName("racer");
+            String[][] data = new String[racers.getLength()][3];
+            for (int i = 0; i < racers.getLength(); i++) {
+                Element racer = (Element) racers.item(i);
+                if (!racer.hasAttribute("name") || !racer.hasAttribute("team")
+                        || !racer.hasAttribute("points")) {
+                    throw new SAXException(
+                        "У каждого гонщика должны быть атрибуты name, team и points"
+                    );
                 }
+
+                data[i] = new String[] {
+                    racer.getAttribute("name"),
+                    racer.getAttribute("team"),
+                    racer.getAttribute("points")
+                };
             }
 
-            // Закрываем поток чтения.
-            reader.close();
+            // Заменяем содержимое таблицы после успешного чтения всех записей.
+            model.setRowCount(0);
+            for (String[] row : data) {
+                model.addRow(row);
+            }
 
             JOptionPane.showMessageDialog(
                 parent,
-                "Данные успешно загружены"
+                "Данные успешно загружены из XML"
             );
+
+        } catch (ParserConfigurationException ex) {
+
+            JOptionPane.showMessageDialog(
+                parent,
+                "Не удалось настроить XML-парсер"
+            );
+
+            ex.printStackTrace();
+
+        } catch (SAXException ex) {
+
+            JOptionPane.showMessageDialog(
+                parent,
+                "Ошибка XML: " + ex.getMessage()
+            );
+
+            ex.printStackTrace();
 
         } catch (FileNotFoundException ex) {
 
