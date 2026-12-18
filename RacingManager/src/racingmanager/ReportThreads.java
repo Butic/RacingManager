@@ -7,11 +7,19 @@ import java.util.function.BiConsumer;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 /**
  * Организует загрузку гонщиков, запись изменений и создание HTML.
  * Потоки обмениваются копией таблицы и именем сохранённого файла.
+ * Уровень INFO отмечает выполненные операции, DEBUG показывает обмен данными,
+ * а WARN сообщает об ошибках и прерывании потоков.
  */
 public class ReportThreads {
+
+    /** Журнал трёх потоков. Для подробной записи задайте -Dracing.level=DEBUG. */
+    private static final Logger log = LogManager.getLogger(ReportThreads.class);
 
     /** Таблица формы, доступная только из потока событий Swing. */
     private final DefaultTableModel model;
@@ -35,8 +43,9 @@ public class ReportThreads {
         this.status = status;
     }
 
-    /** Запускает три потока. Ожидание в очередях не мешает закрыть окно. */
+    /** Отмечает в журнале запуск потоков загрузки, записи и построения отчёта. */
     public void start() {
+        log.info("Запуск трёх потоков");
         status.accept(true, "Загрузка XML…");
         Thread load = new Thread(this::loadXml, "Загрузка");
         Thread edit = new Thread(() -> writeXml(load), "Запись");
@@ -48,18 +57,21 @@ public class ReportThreads {
         report.start();
     }
 
-    /** Передаёт копию отредактированных строк из формы второму потоку. */
+    /** В режиме DEBUG фиксирует число строк, переданных на запись из формы. */
     public void save() {
+        log.debug("Передано строк из формы: {}", model.getRowCount());
         status.accept(true, "Сохранение XML…");
         edits.add(files.getRows(model));
     }
 
-    /** Первый поток читает исходный XML и ждёт заполнения таблицы в Swing. */
+    /** Записывает имя исходного файла и число строк, выведенных в форму. */
     private void loadXml() {
         try {
+            log.debug("Чтение racers.xml");
             String[][] data = files.read("racers.xml");
             SwingUtilities.invokeAndWait(() -> {
                 files.showData(model, data);
+                log.info("В таблицу загружено строк: {}", data.length);
                 status.accept(false, "Загружено строк: " + data.length);
             });
         } catch (Exception ex) {
@@ -70,6 +82,7 @@ public class ReportThreads {
     /**
      * Второй поток ждёт загрузки, затем принимает изменения из формы.
      * Проверяет очки и передаёт имя XML только после успешной записи.
+     * DEBUG показывает ожидание данных, INFO подтверждает запись файла.
      *
      * @param load поток начальной загрузки
      */
@@ -77,6 +90,7 @@ public class ReportThreads {
         try {
             load.join();
             while (true) {
+                log.debug("Ожидание изменений в таблице");
                 String[][] data = edits.take();
                 try {
                     for (String[] row : data) {
@@ -87,24 +101,28 @@ public class ReportThreads {
                     }
                     String path = "racers-edited.xml";
                     files.write(path, data);
+                    log.info("Сохранён файл {}", path);
                     saved.add(path);
                 } catch (Exception ex) {
                     error(ex);
                 }
             }
         } catch (InterruptedException ex) {
+            log.warn("Запись прервана");
             Thread.currentThread().interrupt();
         }
     }
 
-    /** Третий поток строит HTML по файлу, полученному из очереди после записи. */
+    /** Отмечает получение XML и успешное формирование HTML по шаблону. */
     private void createHtml() {
         try {
             while (true) {
                 String xml = saved.take();
                 try {
+                    log.debug("Данные из {}, шаблон list.jrxml", xml);
                     new ReportManager().print(xml, "reports/list.jrxml",
                             "reports/racers-edited.html");
+                    log.info("Создан reports/racers-edited.html");
                     SwingUtilities.invokeLater(() ->
                             status.accept(false, "Готово: reports/racers-edited.html"));
                 } catch (Exception ex) {
@@ -112,16 +130,18 @@ public class ReportThreads {
                 }
             }
         } catch (InterruptedException ex) {
+            log.warn("Построение отчёта прервано");
             Thread.currentThread().interrupt();
         }
     }
 
     /**
-     * Возвращает управление форме после неудачной операции.
+     * На уровне WARN сообщает причину ошибки и возвращает управление форме.
      *
      * @param ex причина ошибки
      */
     private void error(Exception ex) {
+        log.warn("Операция отменена. {}", ex.getMessage());
         SwingUtilities.invokeLater(() -> status.accept(false, "Ошибка: " + ex.getMessage()));
     }
 }

@@ -103,7 +103,7 @@ initTheme();
 </dd>
 <dt><a href="racingmanager/ReportThreads.html#createHtml()" class="member-name-link">createHtml()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
 <dd>
-<div class="block">Третий поток строит HTML по файлу, полученному из очереди после записи.</div>
+<div class="block">Отмечает получение XML и успешное формирование HTML по шаблону.</div>
 </dd>
 <dt><a href="racingmanager/ReportManager.html#createReports()" class="member-name-link">createReports()</a> - Method in class racingmanager.<a href="racingmanager/ReportManager.html" title="class in racingmanager">ReportManager</a></dt>
 <dd>
@@ -129,7 +129,7 @@ initTheme();
 </dd>
 <dt><a href="racingmanager/ReportThreads.html#error(java.lang.Exception)" class="member-name-link">error(Exception)</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
 <dd>
-<div class="block">Возвращает управление форме после неудачной операции.</div>
+<div class="block">На уровне WARN сообщает причину ошибки и возвращает управление форме.</div>
 </dd>
 <dt><a href="racingmanager/Application.html#exitButton" class="member-name-link">exitButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
@@ -174,7 +174,11 @@ initTheme();
 </dd>
 <dt><a href="racingmanager/ReportThreads.html#loadXml()" class="member-name-link">loadXml()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
 <dd>
-<div class="block">Первый поток читает исходный XML и ждёт заполнения таблицы в Swing.</div>
+<div class="block">Записывает имя исходного файла и число строк, выведенных в форму.</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#log" class="member-name-link">log</a> - Static variable in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Журнал трёх потоков.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
@@ -255,7 +259,7 @@ initTheme();
 <dl class="index">
 <dt><a href="racingmanager/ReportThreads.html#save()" class="member-name-link">save()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
 <dd>
-<div class="block">Передаёт копию отредактированных строк из формы второму потоку.</div>
+<div class="block">В режиме DEBUG фиксирует число строк, переданных на запись из формы.</div>
 </dd>
 <dt><a href="racingmanager/FileManager.html#save(javax.swing.JFrame,javax.swing.table.DefaultTableModel)" class="member-name-link">save(JFrame, DefaultTableModel)</a> - Method in class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
 <dd>
@@ -299,7 +303,7 @@ initTheme();
 </dd>
 <dt><a href="racingmanager/ReportThreads.html#start()" class="member-name-link">start()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
 <dd>
-<div class="block">Запускает три потока.</div>
+<div class="block">Отмечает в журнале запуск потоков загрузки, записи и построения отчёта.</div>
 </dd>
 <dt><a href="racingmanager/ReportThreads.html#status" class="member-name-link">status</a> - Variable in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
 <dd>

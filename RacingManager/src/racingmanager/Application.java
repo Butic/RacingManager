@@ -11,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
  * информации об их командах и набранных очках.
  *
  * @author Бутаков Святослав 5316
- * @version 8.0 (Многопоточное приложение)
+ * @version 10.0 (Протоколирование работы приложения)
  */
 public class Application {
 

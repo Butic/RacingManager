@@ -74,6 +74,7 @@ initTheme();
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#log" tabindex="0">log</a></li>
 <li><a href="#model" tabindex="0">model</a></li>
 <li><a href="#status" tabindex="0">status</a></li>
 <li><a href="#files" tabindex="0">files</a></li>
@@ -112,7 +113,9 @@ initTheme();
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">ReportThreads</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Object.html" title="class in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Организует загрузку гонщиков, запись изменений и создание HTML.
-Потоки обмениваются копией таблицы и именем сохранённого файла.</div>
+Потоки обмениваются копией таблицы и именем сохранённого файла.
+Уровень INFO отмечает выполненные операции, DEBUG показывает обмен данными,
+а WARN сообщает об ошибках и прерывании потоков.</div>
 </div>
 </section>
 <section class="summary">
@@ -136,19 +139,24 @@ initTheme();
 <div class="col-last odd-row-color">
 <div class="block">Чтение и запись XML.</div>
 </div>
-<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a></code></div>
-<div class="col-second even-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
+<div class="col-first even-row-color"><code>private static final org.apache.logging.log4j.Logger</code></div>
+<div class="col-second even-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Журнал трёх потоков.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Таблица формы, доступная только из потока событий Swing.</div>
 </div>
-<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/BlockingQueue.html" title="interface in java.util.concurrent" class="external-link">BlockingQueue</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#saved" class="member-name-link">saved</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/concurrent/BlockingQueue.html" title="interface in java.util.concurrent" class="external-link">BlockingQueue</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#saved" class="member-name-link">saved</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Файл, запись которого успешно закончилась.</div>
 </div>
-<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/BiConsumer.html" title="interface in java.util.function" class="external-link">BiConsumer</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Boolean.html" title="class in java.lang" class="external-link">Boolean</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color"><code><a href="#status" class="member-name-link">status</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/function/BiConsumer.html" title="interface in java.util.function" class="external-link">BiConsumer</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Boolean.html" title="class in java.lang" class="external-link">Boolean</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#status" class="member-name-link">status</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Изменяет доступность кнопок и текст в строке состояния.</div>
 </div>
 </div>
@@ -184,27 +192,27 @@ initTheme();
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createHtml()" class="member-name-link">createHtml</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Третий поток строит HTML по файлу, полученному из очереди после записи.</div>
+<div class="block">Отмечает получение XML и успешное формирование HTML по шаблону.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#error(java.lang.Exception)" class="member-name-link">error</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Exception.html" title="class in java.lang" class="external-link">Exception</a>&nbsp;ex)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Возвращает управление форме после неудачной операции.</div>
+<div class="block">На уровне WARN сообщает причину ошибки и возвращает управление форме.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadXml()" class="member-name-link">loadXml</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Первый поток читает исходный XML и ждёт заполнения таблицы в Swing.</div>
+<div class="block">Записывает имя исходного файла и число строк, выведенных в форму.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#save()" class="member-name-link">save</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Передаёт копию отредактированных строк из формы второму потоку.</div>
+<div class="block">В режиме DEBUG фиксирует число строк, переданных на запись из формы.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#start()" class="member-name-link">start</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Запускает три потока.</div>
+<div class="block">Отмечает в журнале запуск потоков загрузки, записи и построения отчёта.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeXml(java.lang.Thread)" class="member-name-link">writeXml</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Thread.html" title="class in java.lang" class="external-link">Thread</a>&nbsp;load)</code></div>
@@ -228,6 +236,15 @@ initTheme();
 <section class="field-details" id="field-detail">
 <h2>Field Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">org.apache.logging.log4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">Журнал трёх потоков. Для подробной записи задайте -Dracing.level=DEBUG.</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="model">
 <h3>model</h3>
@@ -309,7 +326,7 @@ initTheme();
 <h3>start</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">start</span>()</div>
-<div class="block">Запускает три потока. Ожидание в очередях не мешает закрыть окно.</div>
+<div class="block">Отмечает в журнале запуск потоков загрузки, записи и построения отчёта.</div>
 </div>
 </section>
 </li>
@@ -318,7 +335,7 @@ initTheme();
 <h3>save</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">save</span>()</div>
-<div class="block">Передаёт копию отредактированных строк из формы второму потоку.</div>
+<div class="block">В режиме DEBUG фиксирует число строк, переданных на запись из формы.</div>
 </div>
 </section>
 </li>
@@ -327,7 +344,7 @@ initTheme();
 <h3>loadXml</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">loadXml</span>()</div>
-<div class="block">Первый поток читает исходный XML и ждёт заполнения таблицы в Swing.</div>
+<div class="block">Записывает имя исходного файла и число строк, выведенных в форму.</div>
 </div>
 </section>
 </li>
@@ -337,7 +354,8 @@ initTheme();
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeXml</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Thread.html" title="class in java.lang" class="external-link">Thread</a>&nbsp;load)</span></div>
 <div class="block">Второй поток ждёт загрузки, затем принимает изменения из формы.
-Проверяет очки и передаёт имя XML только после успешной записи.</div>
+Проверяет очки и передаёт имя XML только после успешной записи.
+DEBUG показывает ожидание данных, INFO подтверждает запись файла.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>load</code> - поток начальной загрузки</dd>
@@ -350,7 +368,7 @@ initTheme();
 <h3>createHtml</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">createHtml</span>()</div>
-<div class="block">Третий поток строит HTML по файлу, полученному из очереди после записи.</div>
+<div class="block">Отмечает получение XML и успешное формирование HTML по шаблону.</div>
 </div>
 </section>
 </li>
@@ -359,7 +377,7 @@ initTheme();
 <h3>error</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">error</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Exception.html" title="class in java.lang" class="external-link">Exception</a>&nbsp;ex)</span></div>
-<div class="block">Возвращает управление форме после неудачной операции.</div>
+<div class="block">На уровне WARN сообщает причину ошибки и возвращает управление форме.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>ex</code> - причина ошибки</dd>
