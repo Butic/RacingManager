@@ -30,6 +30,10 @@ import org.xml.sax.SAXException;
  */
 public class FileManager {
 
+    /** Создаёт менеджер для чтения и записи таблицы гонщиков. */
+    public FileManager() {
+    }
+
     /**
      * Читает XML-файл и строит его DOM-представление в памяти.
      *
@@ -44,6 +48,8 @@ public class FileManager {
         // Фабрика создает парсер с нужными настройками.
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
 
+        factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+
         // Парсер читает файл и строит дерево документа.
         DocumentBuilder builder = factory.newDocumentBuilder();
         Document document = builder.parse(new File(fileName));
@@ -52,7 +58,7 @@ public class FileManager {
         document.getDocumentElement().normalize();
         return document;
     }
-	
+
 	 /**
      * Сохраняет данные таблицы гонщиков в XML-файл в кодировке UTF-8.
      *
@@ -155,7 +161,60 @@ public class FileManager {
             ex.printStackTrace();
         }
     }
-    
+
+    /**
+     * Читает и проверяет все записи до изменения таблицы.
+     *
+     * @param fileName путь к XML-файлу
+     * @return строки с именем, командой и очками гонщика
+     * @throws ParserConfigurationException при ошибке настройки парсера
+     * @throws SAXException если нарушена структура XML
+     * @throws IOException если файл нельзя прочитать
+     */
+    public String[][] read(String fileName)
+            throws ParserConfigurationException, SAXException, IOException {
+        // Читаем XML и получаем корневой элемент документа.
+        Document document = readXml(fileName);
+        Element root = document.getDocumentElement();
+        if (!"racers".equals(root.getTagName())) {
+            throw new SAXException("Ожидается корневой элемент <racers>");
+        }
+
+        // Находим элементы racer и подготавливаем строки таблицы.
+        NodeList racers = root.getElementsByTagName("racer");
+        String[][] data = new String[racers.getLength()][3];
+        for (int i = 0; i < racers.getLength(); i++) {
+            Element racer = (Element) racers.item(i);
+            if (!racer.hasAttribute("name") || !racer.hasAttribute("team")
+                    || !racer.hasAttribute("points")) {
+                throw new SAXException(
+                    "У каждого гонщика должны быть атрибуты name, team и points"
+                );
+            }
+
+            data[i] = new String[] {
+                racer.getAttribute("name"),
+                racer.getAttribute("team"),
+                racer.getAttribute("points")
+            };
+        }
+
+        return data;
+    }
+
+    /**
+     * Заменяет строки модели данными из файла в потоке событий Swing.
+     *
+     * @param model модель таблицы гонщиков
+     * @param data новые строки таблицы
+     */
+    public void showData(DefaultTableModel model, String[][] data) {
+        model.setRowCount(0);
+        for (String[] row : data) {
+            model.addRow(row);
+        }
+    }
+
     /**
      * Загружает данные гонщиков из XML-файла в таблицу.
      * При ошибке чтения или отсутствии обязательных атрибутов
@@ -190,37 +249,7 @@ public class FileManager {
 
         try {
 
-            // Читаем XML и получаем корневой элемент документа.
-            Document document = readXml(fileName);
-            Element root = document.getDocumentElement();
-            if (!"racers".equals(root.getTagName())) {
-                throw new SAXException("Ожидается корневой элемент <racers>");
-            }
-
-            // Находим элементы racer и подготавливаем строки таблицы.
-            NodeList racers = root.getElementsByTagName("racer");
-            String[][] data = new String[racers.getLength()][3];
-            for (int i = 0; i < racers.getLength(); i++) {
-                Element racer = (Element) racers.item(i);
-                if (!racer.hasAttribute("name") || !racer.hasAttribute("team")
-                        || !racer.hasAttribute("points")) {
-                    throw new SAXException(
-                        "У каждого гонщика должны быть атрибуты name, team и points"
-                    );
-                }
-
-                data[i] = new String[] {
-                    racer.getAttribute("name"),
-                    racer.getAttribute("team"),
-                    racer.getAttribute("points")
-                };
-            }
-
-            // Заменяем содержимое таблицы после успешного чтения всех записей.
-            model.setRowCount(0);
-            for (String[] row : data) {
-                model.addRow(row);
-            }
+            showData(model, read(fileName));
 
             JOptionPane.showMessageDialog(
                 parent,
@@ -265,4 +294,3 @@ public class FileManager {
         }
     }
 }
-

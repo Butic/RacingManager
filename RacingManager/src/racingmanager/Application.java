@@ -11,9 +11,13 @@ import javax.swing.table.DefaultTableModel;
  * информации об их командах и набранных очках.
  *
  * @author Бутаков Святослав 5316
- * @version 6.0 (Обработка XML-документов)
+ * @version 9.0 (Модульное тестирование)
  */
 public class Application {
+
+    /** Создаёт приложение без отображения окна. */
+    public Application() {
+    }
 
     /**
      * Главное окно приложения.
@@ -69,16 +73,6 @@ public class Application {
      * Кнопка удаления гонщика.
      */
     private JButton deleteButton;
-    
-    /**
-     * Кнопка сохранения таблицы гонщиков в файл.
-     */
-    private JButton saveButton;
-    
-    /**
-     * Кнопка загрузки таблицы гонщиков из файла.
-     */
-    private JButton loadButton;
 
     /**
      * Кнопка перехода к списку команд.
@@ -119,12 +113,7 @@ public class Application {
      * Нижняя панель экранной формы.
      */
     private JPanel bottomPanel;
-    
-    /**
-     * Менеджер для сохранения и загрузки данных из файла.
-     */
-    private FileManager fileManager;
-    
+
     /**
      * Собственное исключение для некорректного имени гонщика.
      * Возникает, если введенное имя содержит цифры.
@@ -138,26 +127,51 @@ public class Application {
             super("Имя гонщика не должно содержать цифры");
         }
     }
-    
+
     /**
-     * Проверяет правильность введенного имени гонщика.
+     * Проверяет введённое имя перед выводом сообщения.
      *
-     * @param field поле ввода имени гонщика
-     * @throws MyException если имя содержит цифры
-     * @throws NullPointerException если поле пустое
+     * @param name имя гонщика
+     * @throws MyException если в имени есть цифра
+     * @throws IllegalArgumentException если имя не введено
      */
-    private void checkName(JTextField field)
-            throws MyException, NullPointerException {
-
-        String name = field.getText();
-
-        if (name.length() == 0) {
-            throw new NullPointerException("Имя гонщика не введено");
+    private void checkName(String name) throws MyException {
+        if (name.isBlank()) {
+            throw new IllegalArgumentException("Имя гонщика не введено");
         }
-
-        if (name.matches(".*\\d.*")) {
+        if (name.matches(".*[0-9].*")) {
             throw new MyException();
         }
+    }
+
+    /**
+     * Выводит сообщение при нажатии кнопки «Найти».
+     */
+    public void handleSearch() {
+        showMessage("Кнопка поиска нажата.");
+    }
+
+    /**
+     * Обрабатывает нажатие Enter и сообщает результат проверки имени.
+     *
+     * @param name текущий текст поля поиска
+     */
+    public void handleNameInput(String name) {
+        try {
+            checkName(name);
+            showMessage("Введено: " + name.trim());
+        } catch (IllegalArgumentException | MyException ex) {
+            showMessage(ex.getMessage());
+        }
+    }
+
+    /**
+     * Показывает сообщение в диалоговом окне.
+     *
+     * @param message текст для пользователя
+     */
+    protected void showMessage(String message) {
+        JOptionPane.showMessageDialog(racingManager, message);
     }
 
     /**
@@ -173,9 +187,6 @@ public class Application {
      * </ul>
      */
     public void buildWindow() {
-    	
-    	// Создание менеджера для работы с файлами.
-    	fileManager = new FileManager();
 
         // Создание главного окна приложения.
         racingManager = new JFrame("Менеджер соревнований");
@@ -190,18 +201,6 @@ public class Application {
         addButton = new JButton("Добавить");
         editButton = new JButton("Изменить");
         deleteButton = new JButton("Удалить");
-        saveButton = new JButton("Сохранить");
-        loadButton = new JButton("Загрузить");
-        
-        // Обработка нажатия кнопки сохранения данных.
-        saveButton.addActionListener(e -> {
-            fileManager.save(racingManager, model);
-        });
-        
-        // Обработка нажатия кнопки загрузки данных.
-        loadButton.addActionListener(e -> {
-            fileManager.load(racingManager, model);
-        });
 
         // Настройка подсказок для кнопок.
         addButton.setToolTipText("Добавить нового гонщика");
@@ -215,11 +214,6 @@ public class Application {
         toolBar.add(addButton);
         toolBar.add(editButton);
         toolBar.add(deleteButton);
-        
-        toolBar.addSeparator();
-        
-        toolBar.add(saveButton);
-        toolBar.add(loadButton);
 
         // Размещение панели инструментов в верхней части окна.
         racingManager.add(toolBar, BorderLayout.NORTH);
@@ -231,8 +225,13 @@ public class Application {
             "Очки"
         };
 
-        // Создание модели таблицы.
         model = new DefaultTableModel(columns, 0);
+        FileManager files = new FileManager();
+        try {
+            files.showData(model, files.read("racers.xml"));
+        } catch (Exception ex) {
+            showMessage("Ошибка загрузки: " + ex.getMessage());
+        }
 
         // Создание таблицы.
         racersTable = new JTable(model);
@@ -247,68 +246,9 @@ public class Application {
         searchLabel = new JLabel("Поиск:");
         searchField = new JTextField(20);
         searchButton = new JButton("Найти");
-        
-        /**
-         * Обрабатывает нажатие Enter в поле поиска.
-         * Проверяет введенное имя гонщика
-         * и обрабатывает возможные исключения.
-         */
-        searchField.addActionListener(e -> {
 
-            try {
-                checkName(searchField);
-
-                JOptionPane.showMessageDialog(
-                    racingManager,
-                    "Поиск гонщика: " + searchField.getText()
-                );
-            }
-
-            catch (NullPointerException ex) {
-                JOptionPane.showMessageDialog(
-                    racingManager,
-                    ex.getMessage()
-                );
-            }
-
-            catch (MyException ex) {
-                JOptionPane.showMessageDialog(
-                    racingManager,
-                    ex.getMessage()
-                );
-            }
-        });
-        
-        /**
-         * Обрабатывает нажатие кнопки поиска.
-         * Проверяет правильность введенного имени гонщика
-         * и обрабатывает возможные исключения.
-         */
-        searchButton.addActionListener(e -> {
-
-            try {
-                checkName(searchField);
-
-                JOptionPane.showMessageDialog(
-                    racingManager,
-                    "Поиск гонщика: " + searchField.getText()
-                );
-            }
-
-            catch (NullPointerException ex) {
-                JOptionPane.showMessageDialog(
-                    racingManager,
-                    ex.getMessage()
-                );
-            }
-
-            catch (MyException ex) {
-                JOptionPane.showMessageDialog(
-                    racingManager,
-                    ex.getMessage()
-                );
-            }
-        });
+        searchField.addActionListener(e -> handleNameInput(searchField.getText()));
+        searchButton.addActionListener(e -> handleSearch());
 
         searchButton.setToolTipText("Выполнить поиск гонщика");
 
@@ -325,7 +265,7 @@ public class Application {
         scheduleButton = new JButton("График соревнований");
         resultsButton = new JButton("Результаты");
         exitButton = new JButton("Выход");
-        
+
         /**
          * Обрабатывает нажатие кнопки выхода.
          * Закрывает главное окно приложения.
@@ -363,6 +303,6 @@ public class Application {
      * @param args аргументы командной строки
      */
     public static void main(String[] args) {
-        new Application().buildWindow();
+        SwingUtilities.invokeLater(() -> new Application().buildWindow());
     }
 }

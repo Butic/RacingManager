@@ -86,8 +86,6 @@ initTheme();
 <li><a href="#addButton" tabindex="0">addButton</a></li>
 <li><a href="#editButton" tabindex="0">editButton</a></li>
 <li><a href="#deleteButton" tabindex="0">deleteButton</a></li>
-<li><a href="#saveButton" tabindex="0">saveButton</a></li>
-<li><a href="#loadButton" tabindex="0">loadButton</a></li>
 <li><a href="#teamsButton" tabindex="0">teamsButton</a></li>
 <li><a href="#tracksButton" tabindex="0">tracksButton</a></li>
 <li><a href="#scheduleButton" tabindex="0">scheduleButton</a></li>
@@ -96,7 +94,6 @@ initTheme();
 <li><a href="#searchPanel" tabindex="0">searchPanel</a></li>
 <li><a href="#navigationPanel" tabindex="0">navigationPanel</a></li>
 <li><a href="#bottomPanel" tabindex="0">bottomPanel</a></li>
-<li><a href="#fileManager" tabindex="0">fileManager</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -106,7 +103,10 @@ initTheme();
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#checkName(javax.swing.JTextField)" tabindex="0">checkName(JTextField)</a></li>
+<li><a href="#checkName(java.lang.String)" tabindex="0">checkName(String)</a></li>
+<li><a href="#handleSearch()" tabindex="0">handleSearch()</a></li>
+<li><a href="#handleNameInput(java.lang.String)" tabindex="0">handleNameInput(String)</a></li>
+<li><a href="#showMessage(java.lang.String)" tabindex="0">showMessage(String)</a></li>
 <li><a href="#buildWindow()" tabindex="0">buildWindow()</a></li>
 <li><a href="#main(java.lang.String%5B%5D)" tabindex="0">main(String[])</a></li>
 </ol>
@@ -129,6 +129,12 @@ initTheme();
 <div class="block">Экранная форма менеджера соревнований автогонщиков.
 Предназначена для отображения списка гонщиков,
 информации об их командах и набранных очках.</div>
+<dl class="notes">
+<dt>Version:</dt>
+<dd>9.0 (Модульное тестирование)</dd>
+<dt>Author:</dt>
+<dd>Бутаков Святослав 5316</dd>
+</dl>
 </div>
 </section>
 <section class="summary">
@@ -184,16 +190,6 @@ initTheme();
 <div class="col-last even-row-color">
 <div class="block">Кнопка выхода из приложения.</div>
 </div>
-<div class="col-first odd-row-color"><code>private <a href="FileManager.html" title="class in racingmanager">FileManager</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#fileManager" class="member-name-link">fileManager</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Менеджер для сохранения и загрузки данных из файла.</div>
-</div>
-<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
-<div class="col-second even-row-color"><code><a href="#loadButton" class="member-name-link">loadButton</a></code></div>
-<div class="col-last even-row-color">
-<div class="block">Кнопка загрузки таблицы гонщиков из файла.</div>
-</div>
 <div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
 <div class="col-last odd-row-color">
@@ -220,53 +216,48 @@ initTheme();
 <div class="block">Кнопка просмотра результатов соревнований.</div>
 </div>
 <div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
-<div class="col-second even-row-color"><code><a href="#saveButton" class="member-name-link">saveButton</a></code></div>
+<div class="col-second even-row-color"><code><a href="#scheduleButton" class="member-name-link">scheduleButton</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Кнопка сохранения таблицы гонщиков в файл.</div>
-</div>
-<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#scheduleButton" class="member-name-link">scheduleButton</a></code></div>
-<div class="col-last odd-row-color">
 <div class="block">Кнопка просмотра графика соревнований.</div>
 </div>
-<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JScrollPane.html" title="class in javax.swing" class="external-link">JScrollPane</a></code></div>
-<div class="col-second even-row-color"><code><a href="#scroll" class="member-name-link">scroll</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JScrollPane.html" title="class in javax.swing" class="external-link">JScrollPane</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#scroll" class="member-name-link">scroll</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Область прокрутки таблицы.</div>
 </div>
-<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#searchButton" class="member-name-link">searchButton</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
+<div class="col-second even-row-color"><code><a href="#searchButton" class="member-name-link">searchButton</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Кнопка выполнения поиска.</div>
 </div>
-<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JTextField.html" title="class in javax.swing" class="external-link">JTextField</a></code></div>
-<div class="col-second even-row-color"><code><a href="#searchField" class="member-name-link">searchField</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JTextField.html" title="class in javax.swing" class="external-link">JTextField</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#searchField" class="member-name-link">searchField</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Поле ввода поискового запроса.</div>
 </div>
-<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JLabel.html" title="class in javax.swing" class="external-link">JLabel</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#searchLabel" class="member-name-link">searchLabel</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JLabel.html" title="class in javax.swing" class="external-link">JLabel</a></code></div>
+<div class="col-second even-row-color"><code><a href="#searchLabel" class="member-name-link">searchLabel</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Надпись для поля поиска.</div>
 </div>
-<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JPanel.html" title="class in javax.swing" class="external-link">JPanel</a></code></div>
-<div class="col-second even-row-color"><code><a href="#searchPanel" class="member-name-link">searchPanel</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JPanel.html" title="class in javax.swing" class="external-link">JPanel</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#searchPanel" class="member-name-link">searchPanel</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Панель поиска гонщиков.</div>
 </div>
-<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#teamsButton" class="member-name-link">teamsButton</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
+<div class="col-second even-row-color"><code><a href="#teamsButton" class="member-name-link">teamsButton</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Кнопка перехода к списку команд.</div>
 </div>
-<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JToolBar.html" title="class in javax.swing" class="external-link">JToolBar</a></code></div>
-<div class="col-second even-row-color"><code><a href="#toolBar" class="member-name-link">toolBar</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JToolBar.html" title="class in javax.swing" class="external-link">JToolBar</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#toolBar" class="member-name-link">toolBar</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Панель инструментов с кнопками управления гонщиками.</div>
 </div>
-<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#tracksButton" class="member-name-link">tracksButton</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></code></div>
+<div class="col-second even-row-color"><code><a href="#tracksButton" class="member-name-link">tracksButton</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Кнопка перехода к списку трасс.</div>
 </div>
 </div>
@@ -281,7 +272,9 @@ initTheme();
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">Application</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Создаёт приложение без отображения окна.</div>
+</div>
 </div>
 </section>
 </li>
@@ -302,14 +295,29 @@ initTheme();
 <div class="block">Создает и отображает экранную форму приложения.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkName(javax.swing.JTextField)" class="member-name-link">checkName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JTextField.html" title="class in javax.swing" class="external-link">JTextField</a>&nbsp;field)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkName(java.lang.String)" class="member-name-link">checkName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Проверяет правильность введенного имени гонщика.</div>
+<div class="block">Проверяет введённое имя перед выводом сообщения.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleNameInput(java.lang.String)" class="member-name-link">handleNameInput</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Обрабатывает нажатие Enter и сообщает результат проверки имени.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleSearch()" class="member-name-link">handleSearch</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Выводит сообщение при нажатии кнопки «Найти».</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#main(java.lang.String%5B%5D)" class="member-name-link">main</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[]&nbsp;args)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Создает приложение и отображает экранную форму.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showMessage(java.lang.String)" class="member-name-link">showMessage</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Показывает сообщение в диалоговом окне.</div>
 </div>
 </div>
 </div>
@@ -428,24 +436,6 @@ initTheme();
 </section>
 </li>
 <li>
-<section class="detail" id="saveButton">
-<h3>saveButton</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></span>&nbsp;<span class="element-name">saveButton</span></div>
-<div class="block">Кнопка сохранения таблицы гонщиков в файл.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="loadButton">
-<h3>loadButton</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JButton.html" title="class in javax.swing" class="external-link">JButton</a></span>&nbsp;<span class="element-name">loadButton</span></div>
-<div class="block">Кнопка загрузки таблицы гонщиков из файла.</div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="teamsButton">
 <h3>teamsButton</h3>
 <div class="horizontal-scroll">
@@ -517,15 +507,6 @@ initTheme();
 </div>
 </section>
 </li>
-<li>
-<section class="detail" id="fileManager">
-<h3>fileManager</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="FileManager.html" title="class in racingmanager">FileManager</a></span>&nbsp;<span class="element-name">fileManager</span></div>
-<div class="block">Менеджер для сохранения и загрузки данных из файла.</div>
-</div>
-</section>
-</li>
 </ul>
 </section>
 </li>
@@ -539,6 +520,7 @@ initTheme();
 <h3>Application</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Application</span>()</div>
+<div class="block">Создаёт приложение без отображения окна.</div>
 </div>
 </section>
 </li>
@@ -551,19 +533,53 @@ initTheme();
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="checkName(javax.swing.JTextField)">
+<section class="detail" id="checkName(java.lang.String)">
 <h3>checkName</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkName</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JTextField.html" title="class in javax.swing" class="external-link">JTextField</a>&nbsp;field)</span>
-                throws <span class="exceptions"><a href="Application.MyException.html" title="class in racingmanager">Application.MyException</a>,
-<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/NullPointerException.html" title="class in java.lang" class="external-link">NullPointerException</a></span></div>
-<div class="block">Проверяет правильность введенного имени гонщика.</div>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkName</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;name)</span>
+                throws <span class="exceptions"><a href="Application.MyException.html" title="class in racingmanager">Application.MyException</a></span></div>
+<div class="block">Проверяет введённое имя перед выводом сообщения.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>field</code> - поле ввода имени гонщика</dd>
+<dd><code>name</code> - имя гонщика</dd>
 <dt>Throws:</dt>
-<dd><code><a href="Application.MyException.html" title="class in racingmanager">Application.MyException</a></code> - если имя содержит цифры</dd>
-<dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/NullPointerException.html" title="class in java.lang" class="external-link">NullPointerException</a></code> - если поле пустое</dd>
+<dd><code><a href="Application.MyException.html" title="class in racingmanager">Application.MyException</a></code> - если в имени есть цифра</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/IllegalArgumentException.html" title="class in java.lang" class="external-link">IllegalArgumentException</a></code> - если имя не введено</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="handleSearch()">
+<h3>handleSearch</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleSearch</span>()</div>
+<div class="block">Выводит сообщение при нажатии кнопки «Найти».</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="handleNameInput(java.lang.String)">
+<h3>handleNameInput</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleNameInput</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="block">Обрабатывает нажатие Enter и сообщает результат проверки имени.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>name</code> - текущий текст поля поиска</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="showMessage(java.lang.String)">
+<h3>showMessage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">showMessage</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
+<div class="block">Показывает сообщение в диалоговом окне.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>message</code> - текст для пользователя</dd>
 </dl>
 </div>
 </section>
