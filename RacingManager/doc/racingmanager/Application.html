@@ -129,6 +129,12 @@ initTheme();
 <div class="block">Экранная форма менеджера соревнований автогонщиков.
 Предназначена для отображения списка гонщиков,
 информации об их командах и набранных очках.</div>
+<dl class="notes">
+<dt>Version:</dt>
+<dd>7.0 (Отчёты PDF и HTML)</dd>
+<dt>Author:</dt>
+<dd>Бутаков Святослав 5316</dd>
+</dl>
 </div>
 </section>
 <section class="summary">
@@ -281,7 +287,9 @@ initTheme();
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">Application</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Создаёт приложение без отображения окна.</div>
+</div>
 </div>
 </section>
 </li>
@@ -309,7 +317,7 @@ initTheme();
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#main(java.lang.String%5B%5D)" class="member-name-link">main</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[]&nbsp;args)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Создает приложение и отображает экранную форму.</div>
+<div class="block">Строит отчёты по racers.xml и открывает экранную форму.</div>
 </div>
 </div>
 </div>
@@ -539,6 +547,7 @@ initTheme();
 <h3>Application</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Application</span>()</div>
+<div class="block">Создаёт приложение без отображения окна.</div>
 </div>
 </section>
 </li>
@@ -574,7 +583,7 @@ initTheme();
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">buildWindow</span>()</div>
 <div class="block">Создает и отображает экранную форму приложения.
-Создает главное окно, панель инструментов, таблицу гонщиков,
+Загружает racers.xml и создаёт главное окно, панель инструментов, таблицу гонщиков,
 панель поиска и навигационные кнопки.
 
 Подключает слушателей к нескольким компонентам:
@@ -591,7 +600,8 @@ initTheme();
 <h3>main</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">main</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[]&nbsp;args)</span></div>
-<div class="block">Создает приложение и отображает экранную форму.</div>
+<div class="block">Строит отчёты по racers.xml и открывает экранную форму.
+При ошибке формирования отчётов окно приложения остаётся доступным.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>args</code> - аргументы командной строки</dd>

@@ -11,9 +11,13 @@ import javax.swing.table.DefaultTableModel;
  * информации об их командах и набранных очках.
  *
  * @author Бутаков Святослав 5316
- * @version 6.0 (Обработка XML-документов)
+ * @version 7.0 (Отчёты PDF и HTML)
  */
 public class Application {
+
+    /** Создаёт приложение без отображения окна. */
+    public Application() {
+    }
 
     /**
      * Главное окно приложения.
@@ -69,12 +73,12 @@ public class Application {
      * Кнопка удаления гонщика.
      */
     private JButton deleteButton;
-    
+
     /**
      * Кнопка сохранения таблицы гонщиков в файл.
      */
     private JButton saveButton;
-    
+
     /**
      * Кнопка загрузки таблицы гонщиков из файла.
      */
@@ -119,12 +123,12 @@ public class Application {
      * Нижняя панель экранной формы.
      */
     private JPanel bottomPanel;
-    
+
     /**
      * Менеджер для сохранения и загрузки данных из файла.
      */
     private FileManager fileManager;
-    
+
     /**
      * Собственное исключение для некорректного имени гонщика.
      * Возникает, если введенное имя содержит цифры.
@@ -138,7 +142,7 @@ public class Application {
             super("Имя гонщика не должно содержать цифры");
         }
     }
-    
+
     /**
      * Проверяет правильность введенного имени гонщика.
      *
@@ -162,7 +166,7 @@ public class Application {
 
     /**
      * Создает и отображает экранную форму приложения.
-     * Создает главное окно, панель инструментов, таблицу гонщиков,
+     * Загружает racers.xml и создаёт главное окно, панель инструментов, таблицу гонщиков,
      * панель поиска и навигационные кнопки.
      *
      * Подключает слушателей к нескольким компонентам:
@@ -173,7 +177,7 @@ public class Application {
      * </ul>
      */
     public void buildWindow() {
-    	
+
     	// Создание менеджера для работы с файлами.
     	fileManager = new FileManager();
 
@@ -192,12 +196,14 @@ public class Application {
         deleteButton = new JButton("Удалить");
         saveButton = new JButton("Сохранить");
         loadButton = new JButton("Загрузить");
-        
+
         // Обработка нажатия кнопки сохранения данных.
         saveButton.addActionListener(e -> {
-            fileManager.save(racingManager, model);
+            if (!racersTable.isEditing() || racersTable.getCellEditor().stopCellEditing()) {
+                fileManager.save(racingManager, model);
+            }
         });
-        
+
         // Обработка нажатия кнопки загрузки данных.
         loadButton.addActionListener(e -> {
             fileManager.load(racingManager, model);
@@ -215,9 +221,9 @@ public class Application {
         toolBar.add(addButton);
         toolBar.add(editButton);
         toolBar.add(deleteButton);
-        
+
         toolBar.addSeparator();
-        
+
         toolBar.add(saveButton);
         toolBar.add(loadButton);
 
@@ -234,6 +240,12 @@ public class Application {
         // Создание модели таблицы.
         model = new DefaultTableModel(columns, 0);
 
+        try {
+            fileManager.showData(model, fileManager.read("racers.xml"));
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(racingManager, "Ошибка загрузки: " + ex.getMessage());
+        }
+
         // Создание таблицы.
         racersTable = new JTable(model);
 
@@ -247,7 +259,7 @@ public class Application {
         searchLabel = new JLabel("Поиск:");
         searchField = new JTextField(20);
         searchButton = new JButton("Найти");
-        
+
         /**
          * Обрабатывает нажатие Enter в поле поиска.
          * Проверяет введенное имя гонщика
@@ -278,7 +290,7 @@ public class Application {
                 );
             }
         });
-        
+
         /**
          * Обрабатывает нажатие кнопки поиска.
          * Проверяет правильность введенного имени гонщика
@@ -325,7 +337,7 @@ public class Application {
         scheduleButton = new JButton("График соревнований");
         resultsButton = new JButton("Результаты");
         exitButton = new JButton("Выход");
-        
+
         /**
          * Обрабатывает нажатие кнопки выхода.
          * Закрывает главное окно приложения.
@@ -358,11 +370,17 @@ public class Application {
     }
 
     /**
-     * Создает приложение и отображает экранную форму.
+     * Строит отчёты по racers.xml и открывает экранную форму.
+     * При ошибке формирования отчётов окно приложения остаётся доступным.
      *
      * @param args аргументы командной строки
      */
     public static void main(String[] args) {
-        new Application().buildWindow();
+        try {
+            new ReportManager().createReports();
+        } catch (net.sf.jasperreports.engine.JRException ex) {
+            JOptionPane.showMessageDialog(null, "Ошибка отчёта: " + ex.getMessage());
+        }
+        SwingUtilities.invokeLater(() -> new Application().buildWindow());
     }
 }

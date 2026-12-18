@@ -64,7 +64,7 @@ initTheme();
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="racingmanager/Application.html#addButton" class="member-name-link">addButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
@@ -76,7 +76,9 @@ initTheme();
 <div class="block">Экранная форма менеджера соревнований автогонщиков.</div>
 </dd>
 <dt><a href="racingmanager/Application.html#%3Cinit%3E()" class="member-name-link">Application()</a> - Constructor for class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Создаёт приложение без отображения окна.</div>
+</dd>
 <dt><a href="racingmanager/Application.MyException.html" class="type-name-link" title="class in racingmanager">Application.MyException</a> - Exception Class in <a href="racingmanager/package-summary.html">racingmanager</a></dt>
 <dd>
 <div class="block">Собственное исключение для некорректного имени гонщика.</div>
@@ -98,6 +100,10 @@ initTheme();
 <dt><a href="racingmanager/Application.html#checkName(javax.swing.JTextField)" class="member-name-link">checkName(JTextField)</a> - Method in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
 <div class="block">Проверяет правильность введенного имени гонщика.</div>
+</dd>
+<dt><a href="racingmanager/ReportManager.html#createReports()" class="member-name-link">createReports()</a> - Method in class racingmanager.<a href="racingmanager/ReportManager.html" title="class in racingmanager">ReportManager</a></dt>
+<dd>
+<div class="block">Строит оба варианта отчёта для исходной таблицы гонщиков.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:D">D</h2>
@@ -129,7 +135,9 @@ initTheme();
 <div class="block">Класс для сохранения и загрузки данных приложения из XML-файлов.</div>
 </dd>
 <dt><a href="racingmanager/FileManager.html#%3Cinit%3E()" class="member-name-link">FileManager()</a> - Constructor for class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Создаёт менеджер для чтения и записи таблицы гонщиков.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:L">L</h2>
 <dl class="index">
@@ -146,7 +154,7 @@ initTheme();
 <dl class="index">
 <dt><a href="racingmanager/Application.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
-<div class="block">Создает приложение и отображает экранную форму.</div>
+<div class="block">Строит отчёты по racers.xml и открывает экранную форму.</div>
 </dd>
 <dt><a href="racingmanager/Application.html#model" class="member-name-link">model</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
@@ -164,6 +172,13 @@ initTheme();
 <div class="block">Панель навигационных кнопок.</div>
 </dd>
 </dl>
+<h2 class="title" id="I:P">P</h2>
+<dl class="index">
+<dt><a href="racingmanager/ReportManager.html#print(java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">print(String, String, String)</a> - Method in class racingmanager.<a href="racingmanager/ReportManager.html" title="class in racingmanager">ReportManager</a></dt>
+<dd>
+<div class="block">Выбирает элементы racer из XML, заполняет шаблон и сохраняет отчёт.</div>
+</dd>
+</dl>
 <h2 class="title" id="I:R">R</h2>
 <dl class="index">
 <dt><a href="racingmanager/Application.html#racersTable" class="member-name-link">racersTable</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
@@ -176,9 +191,21 @@ initTheme();
 <dd>
 <div class="block">Главное окно приложения.</div>
 </dd>
+<dt><a href="racingmanager/FileManager.html#read(java.lang.String)" class="member-name-link">read(String)</a> - Method in class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
+<dd>
+<div class="block">Читает и проверяет все записи до изменения таблицы.</div>
+</dd>
 <dt><a href="racingmanager/FileManager.html#readXml(java.lang.String)" class="member-name-link">readXml(String)</a> - Method in class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
 <dd>
 <div class="block">Читает XML-файл и строит его DOM-представление в памяти.</div>
+</dd>
+<dt><a href="racingmanager/ReportManager.html" class="type-name-link" title="class in racingmanager">ReportManager</a> - Class in <a href="racingmanager/package-summary.html">racingmanager</a></dt>
+<dd>
+<div class="block">Формирует таблицу PDF и список гонщиков HTML по двум шаблонам JRXML.</div>
+</dd>
+<dt><a href="racingmanager/ReportManager.html#%3Cinit%3E()" class="member-name-link">ReportManager()</a> - Constructor for class racingmanager.<a href="racingmanager/ReportManager.html" title="class in racingmanager">ReportManager</a></dt>
+<dd>
+<div class="block">Создаёт объект для формирования отчётов.</div>
 </dd>
 <dt><a href="racingmanager/Application.html#resultsButton" class="member-name-link">resultsButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
@@ -219,6 +246,10 @@ initTheme();
 <dd>
 <div class="block">Панель поиска гонщиков.</div>
 </dd>
+<dt><a href="racingmanager/FileManager.html#showData(javax.swing.table.DefaultTableModel,java.lang.String%5B%5D%5B%5D)" class="member-name-link">showData(DefaultTableModel, String[][])</a> - Method in class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
+<dd>
+<div class="block">Заменяет строки модели данными из файла в потоке событий Swing.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:T">T</h2>
 <dl class="index">
@@ -235,7 +266,7 @@ initTheme();
 <div class="block">Кнопка перехода к списку трасс.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
 </div>
 </body>
 </html>
