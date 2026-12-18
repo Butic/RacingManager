@@ -11,7 +11,7 @@ import javax.swing.table.DefaultTableModel;
  * информации об их командах и набранных очках.
  *
  * @author Бутаков Святослав 5316
- * @version 7.0 (Отчёты PDF и HTML)
+ * @version 8.0 (Многопоточное приложение)
  */
 public class Application {
 
@@ -166,8 +166,8 @@ public class Application {
 
     /**
      * Создает и отображает экранную форму приложения.
-     * Загружает racers.xml и создаёт главное окно, панель инструментов, таблицу гонщиков,
-     * панель поиска и навигационные кнопки.
+     * Создаёт главное окно, панель инструментов, таблицу гонщиков,
+     * панель поиска и навигационные кнопки. Запускает три рабочих потока.
      *
      * Подключает слушателей к нескольким компонентам:
      * <ul>
@@ -204,11 +204,6 @@ public class Application {
             }
         });
 
-        // Обработка нажатия кнопки загрузки данных.
-        loadButton.addActionListener(e -> {
-            fileManager.load(racingManager, model);
-        });
-
         // Настройка подсказок для кнопок.
         addButton.setToolTipText("Добавить нового гонщика");
         editButton.setToolTipText("Изменить данные выбранного гонщика");
@@ -239,12 +234,6 @@ public class Application {
 
         // Создание модели таблицы.
         model = new DefaultTableModel(columns, 0);
-
-        try {
-            fileManager.showData(model, fileManager.read("racers.xml"));
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(racingManager, "Ошибка загрузки: " + ex.getMessage());
-        }
 
         // Создание таблицы.
         racersTable = new JTable(model);
@@ -365,22 +354,39 @@ public class Application {
         // Размещение нижней панели в окне.
         racingManager.add(bottomPanel, BorderLayout.SOUTH);
 
-        // Отображение экранной формы.
+        JButton htmlButton = new JButton("Сохранить + HTML");
+        JLabel status = new JLabel("Загрузка…");
+        toolBar.add(htmlButton);
+        toolBar.addSeparator();
+        toolBar.add(status);
+
+        ReportThreads threads = new ReportThreads(model, (busy, message) -> {
+            racersTable.setEnabled(!busy);
+            loadButton.setEnabled(!busy);
+            saveButton.setEnabled(!busy);
+            htmlButton.setEnabled(!busy && model.getRowCount() > 0);
+            status.setText(message);
+            status.setToolTipText(message);
+        });
+        htmlButton.addActionListener(e -> {
+            if (!racersTable.isEditing() || racersTable.getCellEditor().stopCellEditing()) {
+                threads.save();
+            }
+        });
+        loadButton.addActionListener(e -> {
+            fileManager.load(racingManager, model);
+            htmlButton.setEnabled(model.getRowCount() > 0);
+        });
+        threads.start();
         racingManager.setVisible(true);
     }
 
     /**
-     * Строит отчёты по racers.xml и открывает экранную форму.
-     * При ошибке формирования отчётов окно приложения остаётся доступным.
+     * Открывает форму в потоке обработки событий Swing.
      *
      * @param args аргументы командной строки
      */
     public static void main(String[] args) {
-        try {
-            new ReportManager().createReports();
-        } catch (net.sf.jasperreports.engine.JRException ex) {
-            JOptionPane.showMessageDialog(null, "Ошибка отчёта: " + ex.getMessage());
-        }
         SwingUtilities.invokeLater(() -> new Application().buildWindow());
     }
 }

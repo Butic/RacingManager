@@ -131,7 +131,7 @@ initTheme();
 информации об их командах и набранных очках.</div>
 <dl class="notes">
 <dt>Version:</dt>
-<dd>7.0 (Отчёты PDF и HTML)</dd>
+<dd>8.0 (Многопоточное приложение)</dd>
 <dt>Author:</dt>
 <dd>Бутаков Святослав 5316</dd>
 </dl>
@@ -317,7 +317,7 @@ initTheme();
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#main(java.lang.String%5B%5D)" class="member-name-link">main</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[]&nbsp;args)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Строит отчёты по racers.xml и открывает экранную форму.</div>
+<div class="block">Открывает форму в потоке обработки событий Swing.</div>
 </div>
 </div>
 </div>
@@ -583,8 +583,8 @@ initTheme();
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">buildWindow</span>()</div>
 <div class="block">Создает и отображает экранную форму приложения.
-Загружает racers.xml и создаёт главное окно, панель инструментов, таблицу гонщиков,
-панель поиска и навигационные кнопки.
+Создаёт главное окно, панель инструментов, таблицу гонщиков,
+панель поиска и навигационные кнопки. Запускает три рабочих потока.
 
 Подключает слушателей к нескольким компонентам:
 <ul>
@@ -600,8 +600,7 @@ initTheme();
 <h3>main</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">main</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[]&nbsp;args)</span></div>
-<div class="block">Строит отчёты по racers.xml и открывает экранную форму.
-При ошибке формирования отчётов окно приложения остаётся доступным.</div>
+<div class="block">Открывает форму в потоке обработки событий Swing.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>args</code> - аргументы командной строки</dd>

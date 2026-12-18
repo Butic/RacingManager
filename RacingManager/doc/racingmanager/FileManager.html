@@ -79,6 +79,8 @@ initTheme();
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#readXml(java.lang.String)" tabindex="0">readXml(String)</a></li>
+<li><a href="#getRows(javax.swing.table.DefaultTableModel)" tabindex="0">getRows(DefaultTableModel)</a></li>
+<li><a href="#write(java.lang.String,java.lang.String%5B%5D%5B%5D)" tabindex="0">write(String, String[][])</a></li>
 <li><a href="#save(javax.swing.JFrame,javax.swing.table.DefaultTableModel)" tabindex="0">save(JFrame, DefaultTableModel)</a></li>
 <li><a href="#read(java.lang.String)" tabindex="0">read(String)</a></li>
 <li><a href="#showData(javax.swing.table.DefaultTableModel,java.lang.String%5B%5D%5B%5D)" tabindex="0">showData(DefaultTableModel, String[][])</a></li>
@@ -131,33 +133,44 @@ initTheme();
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#load(javax.swing.JFrame,javax.swing.table.DefaultTableModel)" class="member-name-link">load</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JFrame.html" title="class in javax.swing" class="external-link">JFrame</a>&nbsp;parent,
- <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a>&nbsp;model)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[][]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRows(javax.swing.table.DefaultTableModel)" class="member-name-link">getRows</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a>&nbsp;model)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Загружает данные гонщиков из XML-файла в таблицу.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[][]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(java.lang.String)" class="member-name-link">read</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;fileName)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Читает и проверяет все записи до изменения таблицы.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/org/w3c/dom/Document.html" title="interface in org.w3c.dom" class="external-link">Document</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readXml(java.lang.String)" class="member-name-link">readXml</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;fileName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Читает XML-файл и строит его DOM-представление в памяти.</div>
+<div class="block">Копирует значения ячеек в потоке событий до передачи данных потоку записи.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#save(javax.swing.JFrame,javax.swing.table.DefaultTableModel)" class="member-name-link">save</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JFrame.html" title="class in javax.swing" class="external-link">JFrame</a>&nbsp;parent,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#load(javax.swing.JFrame,javax.swing.table.DefaultTableModel)" class="member-name-link">load</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JFrame.html" title="class in javax.swing" class="external-link">JFrame</a>&nbsp;parent,
  <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a>&nbsp;model)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Сохраняет данные таблицы гонщиков в XML-файл в кодировке UTF-8.</div>
+<div class="block">Загружает данные гонщиков из XML-файла в таблицу.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[][]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#read(java.lang.String)" class="member-name-link">read</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;fileName)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Читает и проверяет все записи до изменения таблицы.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/org/w3c/dom/Document.html" title="interface in org.w3c.dom" class="external-link">Document</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readXml(java.lang.String)" class="member-name-link">readXml</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;fileName)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Читает XML-файл и строит его DOM-представление в памяти.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showData(javax.swing.table.DefaultTableModel,java.lang.String%5B%5D%5B%5D)" class="member-name-link">showData</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a>&nbsp;model,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#save(javax.swing.JFrame,javax.swing.table.DefaultTableModel)" class="member-name-link">save</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/JFrame.html" title="class in javax.swing" class="external-link">JFrame</a>&nbsp;parent,
+ <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Сохраняет данные таблицы гонщиков в XML-файл в кодировке UTF-8.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#showData(javax.swing.table.DefaultTableModel,java.lang.String%5B%5D%5B%5D)" class="member-name-link">showData</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a>&nbsp;model,
+ <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[][]&nbsp;data)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Заменяет строки модели данными из файла в потоке событий Swing.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(java.lang.String,java.lang.String%5B%5D%5B%5D)" class="member-name-link">write</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;fileName,
  <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[][]&nbsp;data)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Заменяет строки модели данными из файла в потоке событий Swing.</div>
+<div class="block">Записывает копию строк в XML без обращения к компонентам Swing.</div>
 </div>
 </div>
 </div>
@@ -211,6 +224,43 @@ initTheme();
 <dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/javax/xml/parsers/ParserConfigurationException.html" title="class in javax.xml.parsers" class="external-link">ParserConfigurationException</a></code> - если не удалось настроить парсер</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/org/xml/sax/SAXException.html" title="class in org.xml.sax" class="external-link">SAXException</a></code> - если XML имеет неверный синтаксис</dd>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/IOException.html" title="class in java.io" class="external-link">IOException</a></code> - если не удалось прочитать файл</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getRows(javax.swing.table.DefaultTableModel)">
+<h3>getRows</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[][]</span>&nbsp;<span class="element-name">getRows</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.desktop/javax/swing/table/DefaultTableModel.html" title="class in javax.swing.table" class="external-link">DefaultTableModel</a>&nbsp;model)</span></div>
+<div class="block">Копирует значения ячеек в потоке событий до передачи данных потоку записи.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - модель таблицы гонщиков</dd>
+<dt>Returns:</dt>
+<dd>копия текущих строк</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="write(java.lang.String,java.lang.String[][])">
+<h3>write</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">write</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>&nbsp;fileName,
+ <a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/String.html" title="class in java.lang" class="external-link">String</a>[][]&nbsp;data)</span>
+           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/javax/xml/parsers/ParserConfigurationException.html" title="class in javax.xml.parsers" class="external-link">ParserConfigurationException</a>,
+<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/javax/xml/transform/TransformerException.html" title="class in javax.xml.transform" class="external-link">TransformerException</a>,
+<a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/IOException.html" title="class in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Записывает копию строк в XML без обращения к компонентам Swing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fileName</code> - путь к новому файлу</dd>
+<dd><code>data</code> - строки с именами, командами и очками</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/javax/xml/parsers/ParserConfigurationException.html" title="class in javax.xml.parsers" class="external-link">ParserConfigurationException</a></code> - при ошибке создания документа</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.xml/javax/xml/transform/TransformerException.html" title="class in javax.xml.transform" class="external-link">TransformerException</a></code> - при ошибке преобразования XML</dd>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/io/IOException.html" title="class in java.io" class="external-link">IOException</a></code> - если файл нельзя записать</dd>
 </dl>
 </div>
 </section>

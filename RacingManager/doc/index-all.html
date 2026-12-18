@@ -64,7 +64,7 @@ initTheme();
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
 <dt><a href="racingmanager/Application.html#addButton" class="member-name-link">addButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
@@ -101,6 +101,10 @@ initTheme();
 <dd>
 <div class="block">Проверяет правильность введенного имени гонщика.</div>
 </dd>
+<dt><a href="racingmanager/ReportThreads.html#createHtml()" class="member-name-link">createHtml()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Третий поток строит HTML по файлу, полученному из очереди после записи.</div>
+</dd>
 <dt><a href="racingmanager/ReportManager.html#createReports()" class="member-name-link">createReports()</a> - Method in class racingmanager.<a href="racingmanager/ReportManager.html" title="class in racingmanager">ReportManager</a></dt>
 <dd>
 <div class="block">Строит оба варианта отчёта для исходной таблицы гонщиков.</div>
@@ -118,6 +122,14 @@ initTheme();
 <dt><a href="racingmanager/Application.html#editButton" class="member-name-link">editButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
 <div class="block">Кнопка изменения данных гонщика.</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#edits" class="member-name-link">edits</a> - Variable in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Строки, переданные кнопкой «Сохранить + HTML».</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#error(java.lang.Exception)" class="member-name-link">error(Exception)</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Возвращает управление форме после неудачной операции.</div>
 </dd>
 <dt><a href="racingmanager/Application.html#exitButton" class="member-name-link">exitButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
@@ -138,6 +150,17 @@ initTheme();
 <dd>
 <div class="block">Создаёт менеджер для чтения и записи таблицы гонщиков.</div>
 </dd>
+<dt><a href="racingmanager/ReportThreads.html#files" class="member-name-link">files</a> - Variable in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Чтение и запись XML.</div>
+</dd>
+</dl>
+<h2 class="title" id="I:G">G</h2>
+<dl class="index">
+<dt><a href="racingmanager/FileManager.html#getRows(javax.swing.table.DefaultTableModel)" class="member-name-link">getRows(DefaultTableModel)</a> - Method in class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
+<dd>
+<div class="block">Копирует значения ячеек в потоке событий до передачи данных потоку записи.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:L">L</h2>
 <dl class="index">
@@ -149,16 +172,24 @@ initTheme();
 <dd>
 <div class="block">Кнопка загрузки таблицы гонщиков из файла.</div>
 </dd>
+<dt><a href="racingmanager/ReportThreads.html#loadXml()" class="member-name-link">loadXml()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Первый поток читает исходный XML и ждёт заполнения таблицы в Swing.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
 <dl class="index">
 <dt><a href="racingmanager/Application.html#main(java.lang.String%5B%5D)" class="member-name-link">main(String[])</a> - Static method in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
-<div class="block">Строит отчёты по racers.xml и открывает экранную форму.</div>
+<div class="block">Открывает форму в потоке обработки событий Swing.</div>
 </dd>
 <dt><a href="racingmanager/Application.html#model" class="member-name-link">model</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
 <div class="block">Модель таблицы со сведениями о гонщиках.</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#model" class="member-name-link">model</a> - Variable in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Таблица формы, доступная только из потока событий Swing.</div>
 </dd>
 <dt><a href="racingmanager/Application.MyException.html#%3Cinit%3E()" class="member-name-link">MyException()</a> - Constructor for exception class racingmanager.<a href="racingmanager/Application.MyException.html" title="class in racingmanager">Application.MyException</a></dt>
 <dd>
@@ -207,6 +238,14 @@ initTheme();
 <dd>
 <div class="block">Создаёт объект для формирования отчётов.</div>
 </dd>
+<dt><a href="racingmanager/ReportThreads.html" class="type-name-link" title="class in racingmanager">ReportThreads</a> - Class in <a href="racingmanager/package-summary.html">racingmanager</a></dt>
+<dd>
+<div class="block">Организует загрузку гонщиков, запись изменений и создание HTML.</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#%3Cinit%3E(javax.swing.table.DefaultTableModel,java.util.function.BiConsumer)" class="member-name-link">ReportThreads(DefaultTableModel, BiConsumer)</a> - Constructor for class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Связывает рабочие потоки с формой.</div>
+</dd>
 <dt><a href="racingmanager/Application.html#resultsButton" class="member-name-link">resultsButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
 <div class="block">Кнопка просмотра результатов соревнований.</div>
@@ -214,6 +253,10 @@ initTheme();
 </dl>
 <h2 class="title" id="I:S">S</h2>
 <dl class="index">
+<dt><a href="racingmanager/ReportThreads.html#save()" class="member-name-link">save()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Передаёт копию отредактированных строк из формы второму потоку.</div>
+</dd>
 <dt><a href="racingmanager/FileManager.html#save(javax.swing.JFrame,javax.swing.table.DefaultTableModel)" class="member-name-link">save(JFrame, DefaultTableModel)</a> - Method in class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
 <dd>
 <div class="block">Сохраняет данные таблицы гонщиков в XML-файл в кодировке UTF-8.</div>
@@ -221,6 +264,10 @@ initTheme();
 <dt><a href="racingmanager/Application.html#saveButton" class="member-name-link">saveButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
 <div class="block">Кнопка сохранения таблицы гонщиков в файл.</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#saved" class="member-name-link">saved</a> - Variable in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Файл, запись которого успешно закончилась.</div>
 </dd>
 <dt><a href="racingmanager/Application.html#scheduleButton" class="member-name-link">scheduleButton</a> - Variable in class racingmanager.<a href="racingmanager/Application.html" title="class in racingmanager">Application</a></dt>
 <dd>
@@ -250,6 +297,14 @@ initTheme();
 <dd>
 <div class="block">Заменяет строки модели данными из файла в потоке событий Swing.</div>
 </dd>
+<dt><a href="racingmanager/ReportThreads.html#start()" class="member-name-link">start()</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Запускает три потока.</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#status" class="member-name-link">status</a> - Variable in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Изменяет доступность кнопок и текст в строке состояния.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:T">T</h2>
 <dl class="index">
@@ -266,7 +321,18 @@ initTheme();
 <div class="block">Кнопка перехода к списку трасс.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<h2 class="title" id="I:W">W</h2>
+<dl class="index">
+<dt><a href="racingmanager/FileManager.html#write(java.lang.String,java.lang.String%5B%5D%5B%5D)" class="member-name-link">write(String, String[][])</a> - Method in class racingmanager.<a href="racingmanager/FileManager.html" title="class in racingmanager">FileManager</a></dt>
+<dd>
+<div class="block">Записывает копию строк в XML без обращения к компонентам Swing.</div>
+</dd>
+<dt><a href="racingmanager/ReportThreads.html#writeXml(java.lang.Thread)" class="member-name-link">writeXml(Thread)</a> - Method in class racingmanager.<a href="racingmanager/ReportThreads.html" title="class in racingmanager">ReportThreads</a></dt>
+<dd>
+<div class="block">Второй поток ждёт загрузки, затем принимает изменения из формы.</div>
+</dd>
+</dl>
+<a href="#I:A">A</a>&nbsp;<a href="#I:B">B</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:D">D</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:L">L</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:W">W</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
 </div>
 </body>
 </html>

@@ -59,7 +59,60 @@ public class FileManager {
         return document;
     }
 
-	 /**
+    /**
+     * Копирует значения ячеек в потоке событий до передачи данных потоку записи.
+     *
+     * @param model модель таблицы гонщиков
+     * @return копия текущих строк
+     */
+    public String[][] getRows(DefaultTableModel model) {
+        String[][] data = new String[model.getRowCount()][3];
+        for (int i = 0; i < data.length; i++) {
+            for (int j = 0; j < 3; j++) {
+                data[i][j] = model.getValueAt(i, j).toString();
+            }
+        }
+        return data;
+    }
+
+    /**
+     * Записывает копию строк в XML без обращения к компонентам Swing.
+     *
+     * @param fileName путь к новому файлу
+     * @param data строки с именами, командами и очками
+     * @throws ParserConfigurationException при ошибке создания документа
+     * @throws TransformerException при ошибке преобразования XML
+     * @throws IOException если файл нельзя записать
+     */
+    public void write(String fileName, String[][] data)
+            throws ParserConfigurationException, TransformerException, IOException {
+        // Создаем пустой DOM-документ и его корневой элемент.
+        DocumentBuilder builder =
+            DocumentBuilderFactory.newInstance().newDocumentBuilder();
+        Document document = builder.newDocument();
+        Element root = document.createElement("racers");
+        document.appendChild(root);
+
+        for (String[] row : data) {
+            Element racer = document.createElement("racer");
+            racer.setAttribute("name", row[0]);
+            racer.setAttribute("team", row[1]);
+            racer.setAttribute("points", row[2]);
+            root.appendChild(racer);
+        }
+
+        // Создаем преобразователь DOM-дерева в текст XML.
+        Transformer transformer = TransformerFactory.newInstance().newTransformer();
+        transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
+        transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+
+        // Записываем документ.
+        try (FileWriter writer = new FileWriter(fileName, StandardCharsets.UTF_8)) {
+            transformer.transform(new DOMSource(document), new StreamResult(writer));
+        }
+    }
+
+    /**
      * Сохраняет данные таблицы гонщиков в XML-файл в кодировке UTF-8.
      *
      * @param parent главное окно приложения
@@ -91,42 +144,7 @@ public class FileManager {
 
         try {
 
-            // Создаем пустой DOM-документ и его корневой элемент.
-            DocumentBuilder builder =
-                DocumentBuilderFactory.newInstance().newDocumentBuilder();
-            Document document = builder.newDocument();
-            Element root = document.createElement("racers");
-            document.appendChild(root);
-
-            // Проходим по всем строкам таблицы.
-            for (int i = 0; i < model.getRowCount(); i++) {
-
-                String racer =
-                    model.getValueAt(i, 0).toString();
-
-                String team =
-                    model.getValueAt(i, 1).toString();
-
-                String points =
-                    model.getValueAt(i, 2).toString();
-
-                // Создаем элемент гонщика и записываем значения в атрибуты.
-                Element racerElement = document.createElement("racer");
-                racerElement.setAttribute("name", racer);
-                racerElement.setAttribute("team", team);
-                racerElement.setAttribute("points", points);
-                root.appendChild(racerElement);
-            }
-
-            // Создаем преобразователь DOM-дерева в текст XML.
-            Transformer transformer = TransformerFactory.newInstance().newTransformer();
-            transformer.setOutputProperty(OutputKeys.ENCODING, "UTF-8");
-            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
-
-            // Записываем документ.
-            try (FileWriter writer = new FileWriter(fileName, StandardCharsets.UTF_8)) {
-                transformer.transform(new DOMSource(document), new StreamResult(writer));
-            }
+            write(fileName, getRows(model));
 
             JOptionPane.showMessageDialog(
                 parent,

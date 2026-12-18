@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<racers>
+    <racer name="Кими Антонелли" points="442" team="Mercedes"/>
+    <racer name="М. Ферстаппен" points="341" team="Red Bull Racing"/>
+    <racer name="Джордж Расселл" points="294" team="Mercedes"/>
+    <racer name="Ландо Норрис" points="284" team="McLaren"/>
+    <racer name="Льюис Хэмилтон" points="283" team="Ferrari"/>
+    <racer name="Шарль Леклер" points="262" team="Ferrari"/>
+    <racer name="Оскар Пиастри" points="200" team="McLaren"/>
+    <racer name="Исак Хаджар" points="130" team="Red Bull Racing"/>
+    <racer name="Лиам Лоусон" points="91" team="Racing Bulls"/>
+    <racer name="Пьер Гасли" points="54" team="Alpine"/>
+    <racer name="Арвид Линдблад" points="38" team="Racing Bulls"/>
+    <racer name="Франко Колапинто" points="35" team="Alpine"/>
+    <racer name="Оливер Берман" points="24" team="Haas F1 Team"/>
+    <racer name="Габриэл Бортолето" points="15" team="Audi"/>
+    <racer name="Нико Хюлькенберг" points="14" team="Audi"/>
+    <racer name="Карлос Сайнс" points="11" team="Williams"/>
+    <racer name="Эстебан Окон" points="7" team="Haas F1 Team"/>
+    <racer name="Фернандо Алонсо" points="7" team="Aston Martin"/>
+    <racer name="Александр Албон" points="5" team="Williams"/>
+    <racer name="Юки Цунода" points="1" team="Racing Bulls"/>
+    <racer name="Рё Хиракава" points="1" team="Haas F1 Team"/>
+    <racer name="Лэнс Стролл" points="0" team="Aston Martin"/>
+    <racer name="Валттери Боттас" points="0" team="Cadillac"/>
+    <racer name="Серхио Перес" points="0" team="Cadillac"/>
+    <racer name="Рафаэл Камара" points="0" team="Haas F1 Team"/>
+</racers>
